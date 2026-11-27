@@ -1,0 +1,3 @@
+export default function Topbar({ page, project, role, user, onLogout, onNotify }) {
+  return <header className="topbar"><div className="breadcrumbs"><span>Workspace</span><b>/</b><strong>{project?.title||page}</strong></div><div className="top-actions"><span className="signed-in-role">{role==='teacher'?'FACULTY':'STUDENT'}</span><button className="icon-button" onClick={onNotify}>♧<i/></button><div className="avatar avatar-user top-avatar">{user?.name?.split(' ').map(x=>x[0]).slice(-2).join('')||'MJ'}</div><button className="logout-button" onClick={onLogout}>Sign out <span>↗</span></button></div></header>;
+}
